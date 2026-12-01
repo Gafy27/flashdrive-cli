@@ -1,0 +1,1505 @@
+{
+  "invalid_credentials": {
+    "message": "Authentication failed. Sign in again or provide a valid API key.",
+    "status": 401,
+    "type": "auth",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 3
+  },
+  "invalid_identity": {
+    "message": "Your session is no longer valid. Sign in again.",
+    "status": 401,
+    "type": "auth",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 3
+  },
+  "forbidden": {
+    "message": "You don’t have permission to perform this action. Contact your organization administrator if you need access.",
+    "status": 403,
+    "type": "permission",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 4
+  },
+  "human_session_required": {
+    "message": "Sign in with a user account to perform this action. API keys cannot be used here.",
+    "status": 403,
+    "type": "permission",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 4
+  },
+  "not_found": {
+    "message": "The requested resource could not be found.",
+    "status": 404,
+    "type": "not_found",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 5
+  },
+  "last_owner": {
+    "message": "Assign another owner before removing or changing this owner’s role.",
+    "status": 409,
+    "type": "conflict",
+    "retryable": "after_change",
+    "retry_key": "new",
+    "cli_exit": 6
+  },
+  "invalid_id": {
+    "message": "Provide a valid UUID for this identifier.",
+    "status": 400,
+    "type": "invalid",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 2
+  },
+  "invalid_name": {
+    "message": "Enter a name between 1 and 120 characters.",
+    "status": 400,
+    "type": "invalid",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 2
+  },
+  "invalid_role": {
+    "message": "Choose a supported role or permission.",
+    "status": 400,
+    "type": "invalid",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 2
+  },
+  "unknown_field": {
+    "message": "The request contains fields this endpoint does not support.",
+    "status": 400,
+    "type": "invalid",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 2
+  },
+  "invalid_json": {
+    "message": "The request body is not valid JSON for this endpoint.",
+    "status": 400,
+    "type": "invalid",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 2
+  },
+  "invalid_object": {
+    "message": "Provide a JSON object for this value.",
+    "status": 400,
+    "type": "invalid",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 2
+  },
+  "invalid_text": {
+    "message": "Provide valid text within the permitted length.",
+    "status": 400,
+    "type": "invalid",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 2
+  },
+  "invalid_utf8": {
+    "message": "Encode the request content as valid UTF-8.",
+    "status": 400,
+    "type": "invalid",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 2
+  },
+  "body_required": {
+    "message": "Provide a request body.",
+    "status": 400,
+    "type": "invalid",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 2
+  },
+  "body_timeout": {
+    "message": "The request body took too long to arrive. Send the request again.",
+    "status": 408,
+    "type": "unavailable",
+    "retryable": "after_backoff",
+    "retry_key": "same",
+    "cli_exit": 10
+  },
+  "body_too_large": {
+    "message": "The request body exceeds this endpoint’s size limit.",
+    "status": 413,
+    "type": "too_large",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 2
+  },
+  "unsupported_media_type": {
+    "message": "Use a Content-Type supported by this endpoint.",
+    "status": 415,
+    "type": "invalid",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 2
+  },
+  "method_not_allowed": {
+    "message": "This endpoint does not support the requested HTTP method.",
+    "status": 405,
+    "type": "invalid",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 2
+  },
+  "invalid_email": {
+    "message": "Enter a valid email address.",
+    "status": 400,
+    "type": "invalid",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 2
+  },
+  "invalid_expiry": {
+    "message": "Provide a valid expiration date and time in the future.",
+    "status": 400,
+    "type": "invalid",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 2
+  },
+  "invalid_limit": {
+    "message": "Choose a page size between 1 and 100.",
+    "status": 400,
+    "type": "invalid",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 2
+  },
+  "invalid_cursor": {
+    "message": "This pagination cursor is invalid or no longer usable. Start from the first page.",
+    "status": 400,
+    "type": "invalid",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 2
+  },
+  "folder_too_deep": {
+    "message": "Folders nest at most 64 levels and a folder path holds at most 1,024 bytes. Choose a shallower place or shorter names.",
+    "status": 400,
+    "type": "invalid",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 2
+  },
+  "folder_cycle": {
+    "message": "A folder cannot be moved into itself or into one of its own subfolders.",
+    "status": 409,
+    "type": "conflict",
+    "retryable": "after_change",
+    "retry_key": "new",
+    "cli_exit": 6
+  },
+  "duplicate_name": {
+    "message": "This name is already taken in this folder. Choose another name.",
+    "status": 409,
+    "type": "conflict",
+    "retryable": "after_change",
+    "retry_key": "new",
+    "cli_exit": 6
+  },
+  "idempotency_key_required": {
+    "message": "Provide a request key containing 1–128 visible ASCII characters without spaces.",
+    "status": 400,
+    "type": "invalid",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 2
+  },
+  "git_epoch_retired": {
+    "message": "This Git operation belongs to a retired session epoch. Keep its recovery files. Do not retry it with a new key or refreshed version.",
+    "status": 409,
+    "type": "conflict",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 6
+  },
+  "idempotency_conflict": {
+    "message": "This request key was already used with different details. Retry with the original details, or use a new key for a different request.",
+    "status": 409,
+    "type": "conflict",
+    "retryable": "after_change",
+    "retry_key": "new",
+    "cli_exit": 6
+  },
+  "request_in_progress": {
+    "message": "Another operation on this resource is still in progress. Wait before retrying with the same request key; for an upload, resume the existing upload if available.",
+    "status": 409,
+    "type": "conflict",
+    "retryable": "after_retry_after",
+    "retry_key": "same",
+    "cli_exit": 6
+  },
+  "precondition_required": {
+    "message": "Provide the resource’s current ETag in the If-Match header.",
+    "status": 428,
+    "type": "precondition",
+    "retryable": "after_change",
+    "retry_key": "new",
+    "cli_exit": 6
+  },
+  "stale_version": {
+    "message": "This resource has changed. Refresh it before trying again.",
+    "status": 412,
+    "type": "precondition",
+    "retryable": "after_change",
+    "retry_key": "new",
+    "cli_exit": 6
+  },
+  "edit_text_not_found": {
+    "message": "An edit's old text does not occur in the file. Read the file again and copy the text exactly.",
+    "status": 409,
+    "type": "conflict",
+    "retryable": "after_change",
+    "retry_key": "new",
+    "cli_exit": 6
+  },
+  "edit_text_not_unique": {
+    "message": "An edit's old text occurs more than once in the file. Include enough surrounding text to make it unique.",
+    "status": 409,
+    "type": "conflict",
+    "retryable": "after_change",
+    "retry_key": "new",
+    "cli_exit": 6
+  },
+  "edit_not_text": {
+    "message": "Text edits apply only to UTF-8 text files (txt, md, code). Write other files by bytes or upload a new version.",
+    "status": 400,
+    "type": "invalid",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 2
+  },
+  "edit_too_large": {
+    "message": "The file is too large for a text edit. Write it by bytes or upload a new version.",
+    "status": 413,
+    "type": "too_large",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 2
+  },
+  "invalid_revision": {
+    "message": "Provide a positive document revision as a decimal string.",
+    "status": 400,
+    "type": "invalid",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 2
+  },
+  "already_exists": {
+    "message": "A resource with these unique values already exists.",
+    "status": 409,
+    "type": "conflict",
+    "retryable": "after_change",
+    "retry_key": "new",
+    "cli_exit": 6
+  },
+  "relationship_conflict": {
+    "message": "This change conflicts with a related resource. Check the referenced resources and try again.",
+    "status": 409,
+    "type": "conflict",
+    "retryable": "after_change",
+    "retry_key": "new",
+    "cli_exit": 6
+  },
+  "invalid_token": {
+    "message": "This invitation token is invalid. Use the complete link from your invitation email.",
+    "status": 400,
+    "type": "invalid",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 2
+  },
+  "invalid_grants": {
+    "message": "Provide valid workspace access assignments for this invitation.",
+    "status": 400,
+    "type": "invalid",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 2
+  },
+  "duplicate_workspace": {
+    "message": "Include each workspace only once in the invitation.",
+    "status": 400,
+    "type": "invalid",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 2
+  },
+  "already_accepted": {
+    "message": "This invitation has already been accepted.",
+    "status": 409,
+    "type": "conflict",
+    "retryable": "after_change",
+    "retry_key": "new",
+    "cli_exit": 6
+  },
+  "already_member": {
+    "message": "You are already a member of this organization.",
+    "status": 409,
+    "type": "conflict",
+    "retryable": "after_change",
+    "retry_key": "new",
+    "cli_exit": 6
+  },
+  "invitation_unavailable": {
+    "message": "This invitation is no longer available. Ask an organization administrator for a new invitation.",
+    "status": 404,
+    "type": "not_found",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 5
+  },
+  "invitation_expired": {
+    "message": "This invitation has expired or is no longer pending. Ask an organization administrator for a new invitation.",
+    "status": 410,
+    "type": "not_found",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 5
+  },
+  "invitation_rate_limit": {
+    "message": "Too many invitations have been requested. Wait before trying again.",
+    "status": 429,
+    "type": "rate_limit",
+    "retryable": "after_retry_after",
+    "retry_key": "same",
+    "cli_exit": 7
+  },
+  "resend_cooldown": {
+    "message": "An invitation was sent recently. Wait before requesting another email.",
+    "status": 429,
+    "type": "rate_limit",
+    "retryable": "after_retry_after",
+    "retry_key": "same",
+    "cli_exit": 7
+  },
+  "folder_not_found": {
+    "message": "The requested folder could not be found.",
+    "status": 404,
+    "type": "not_found",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 5
+  },
+  "folder_not_empty": {
+    "message": "Remove or move the folder’s contents before deleting it.",
+    "status": 409,
+    "type": "conflict",
+    "retryable": "after_change",
+    "retry_key": "new",
+    "cli_exit": 6
+  },
+  "drive_not_empty": {
+    "message": "Remove the drive’s contents before deleting it.",
+    "status": 409,
+    "type": "conflict",
+    "retryable": "after_change",
+    "retry_key": "new",
+    "cli_exit": 6
+  },
+  "drive_busy": {
+    "message": "This drive has work in progress. Wait for it to finish, then retry deletion with the same request key.",
+    "status": 409,
+    "type": "conflict",
+    "retryable": "after_retry_after",
+    "retry_key": "same",
+    "cli_exit": 6
+  },
+  "cursor_reset": {
+    "message": "This sync position can no longer be continued. List the drive again, then continue from a new cursor.",
+    "status": 410,
+    "type": "not_found",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 5
+  },
+  "invalid_drive_state": {
+    "message": "Use state=deleted to list deleted drives, or omit state to list active drives.",
+    "status": 400,
+    "type": "invalid",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 2
+  },
+  "semantic_search_off": {
+    "message": "Search by meaning is unavailable at launch. Use keyword or pattern search instead.",
+    "status": 409,
+    "type": "conflict",
+    "retryable": "after_change",
+    "retry_key": "new",
+    "cli_exit": 6
+  },
+  "full_text_search_off": {
+    "message": "Keyword and pattern search is unavailable for this existing drive. Contact support with the request ID.",
+    "status": 409,
+    "type": "conflict",
+    "retryable": "after_change",
+    "retry_key": "new",
+    "cli_exit": 6
+  },
+  "not_supported_on_this_drive": {
+    "message": "This operation is not supported on this drive yet. Nothing was changed.",
+    "status": 409,
+    "type": "conflict",
+    "retryable": "after_change",
+    "retry_key": "new",
+    "cli_exit": 6
+  },
+  "drive_recovery_expired": {
+    "message": "The one-hour recovery window for this drive has expired.",
+    "status": 410,
+    "type": "not_found",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 5
+  },
+  "invalid_documents": {
+    "message": "Provide documents as an array of document objects.",
+    "status": 400,
+    "type": "invalid",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 2
+  },
+  "invalid_batch_size": {
+    "message": "Submit between 1 and 1,000 documents per batch.",
+    "status": 400,
+    "type": "invalid",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 2
+  },
+  "duplicate_external_id": {
+    "message": "Each document in the batch must have a unique external_id.",
+    "status": 400,
+    "type": "invalid",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 2
+  },
+  "invalid_metadata": {
+    "message": "Provide metadata within the supported field, value-type, and size limits.",
+    "status": 400,
+    "type": "invalid",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 2
+  },
+  "invalid_ingestion_mode": {
+    "message": "Choose an ingestion mode enabled for this endpoint.",
+    "status": 400,
+    "type": "invalid",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 2
+  },
+  "invalid_filename": {
+    "message": "Provide a filename without path separators or control characters.",
+    "status": 400,
+    "type": "invalid",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 2
+  },
+  "unsupported_format": {
+    "message": "This file format is not supported. Use PDF, DOCX, TXT, or Markdown.",
+    "status": 400,
+    "type": "invalid",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 2
+  },
+  "file_too_large": {
+    "message": "Provide a non-empty file no larger than 1,000,000,000 bytes.",
+    "status": 413,
+    "type": "too_large",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 2
+  },
+  "invalid_checksum": {
+    "message": "Provide a SHA-256 checksum as 64 lowercase hexadecimal characters.",
+    "status": 400,
+    "type": "invalid",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 2
+  },
+  "checksum_mismatch": {
+    "message": "The uploaded content does not match the declared file size or checksum.",
+    "status": 400,
+    "type": "invalid",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 2
+  },
+  "upload_limit": {
+    "message": "This drive has reached its transfer or queued-upload capacity. Wait for capacity before creating another upload.",
+    "status": 429,
+    "type": "rate_limit",
+    "retryable": "after_retry_after",
+    "retry_key": "same",
+    "cli_exit": 7
+  },
+  "rate_limited": {
+    "message": "Too many requests. Try again later.",
+    "status": 429,
+    "type": "rate_limit",
+    "retryable": "after_retry_after",
+    "retry_key": "same",
+    "cli_exit": 7
+  },
+  "upload_incomplete": {
+    "message": "Upload the file content before completing this upload.",
+    "status": 409,
+    "type": "conflict",
+    "retryable": "after_change",
+    "retry_key": "new",
+    "cli_exit": 6
+  },
+  "upload_expired": {
+    "message": "This upload has expired. Check its status before creating a new upload.",
+    "status": 409,
+    "type": "conflict",
+    "retryable": "after_change",
+    "retry_key": "new",
+    "cli_exit": 6
+  },
+  "upload_sealed": {
+    "message": "This upload no longer accepts file content. Check its status before creating another upload.",
+    "status": 409,
+    "type": "conflict",
+    "retryable": "after_change",
+    "retry_key": "new",
+    "cli_exit": 6
+  },
+  "intent_expired": {
+    "message": "This content submission has expired. Check its status before starting a new submission.",
+    "status": 409,
+    "type": "conflict",
+    "retryable": "after_change",
+    "retry_key": "new",
+    "cli_exit": 6
+  },
+  "snapshot_expired": {
+    "message": "This listing has expired. Start again from the first page.",
+    "status": 409,
+    "type": "conflict",
+    "retryable": "after_change",
+    "retry_key": "new",
+    "cli_exit": 6
+  },
+  "source_unavailable": {
+    "message": "The original file is not available for this document.",
+    "status": 404,
+    "type": "not_found",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 5
+  },
+  "storage_entitlement_required": {
+    "message": "Storage is unavailable for this workspace. Check its storage settings in Billing.",
+    "status": 402,
+    "type": "payment_required",
+    "retryable": "after_change",
+    "retry_key": "new",
+    "cli_exit": 8
+  },
+  "storage_capacity_exceeded": {
+    "message": "This submission exceeds your available storage capacity. Free up space or increase capacity, then try again.",
+    "status": 409,
+    "type": "quota",
+    "retryable": "after_change",
+    "retry_key": "new",
+    "cli_exit": 9
+  },
+  "drive_limit_exceeded": {
+    "message": "This drive has reached its document or storage limit. Use another drive or remove documents, then try again.",
+    "status": 409,
+    "type": "quota",
+    "retryable": "after_change",
+    "retry_key": "new",
+    "cli_exit": 9
+  },
+  "import_revision_conflict": {
+    "message": "A document in this import already exists, or changed after it was declared. In create mode use new external IDs; in replace mode declare each document's current revision.",
+    "status": 409,
+    "type": "conflict",
+    "retryable": "after_change",
+    "retry_key": "new",
+    "cli_exit": 6
+  },
+  "session_invalid": {
+    "message": "Your session has ended. Sign in again.",
+    "type": "auth",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 3
+  },
+  "temporarily_unavailable": {
+    "message": "The service is temporarily unavailable. Try again later using the same request key, if one was supplied.",
+    "status": 503,
+    "type": "unavailable",
+    "retryable": "after_backoff",
+    "retry_key": "same",
+    "cli_exit": 10
+  },
+  "authentication_unavailable": {
+    "message": "Authentication is temporarily unavailable. Try again later.",
+    "status": 503,
+    "type": "unavailable",
+    "retryable": "after_backoff",
+    "retry_key": "same",
+    "cli_exit": 10
+  },
+  "database_not_configured": {
+    "message": "The service is not ready to process requests. Contact support.",
+    "status": 503,
+    "type": "unavailable",
+    "retryable": "after_backoff",
+    "retry_key": "same",
+    "cli_exit": 10
+  },
+  "cursor_not_configured": {
+    "message": "Pagination is temporarily unavailable. Contact support if this continues.",
+    "status": 503,
+    "type": "unavailable",
+    "retryable": "after_backoff",
+    "retry_key": "same",
+    "cli_exit": 10
+  },
+  "outbox_not_configured": {
+    "message": "Invitation email delivery is unavailable. Contact support.",
+    "status": 503,
+    "type": "unavailable",
+    "retryable": "after_backoff",
+    "retry_key": "same",
+    "cli_exit": 10
+  },
+  "storage_not_configured": {
+    "message": "Content storage is temporarily unavailable. Please try again later.",
+    "status": 503,
+    "type": "unavailable",
+    "retryable": "after_backoff",
+    "retry_key": "same",
+    "cli_exit": 10
+  },
+  "invalid_file": {
+    "message": "The file could not be read. Open it in its original application, save a new copy, and upload that copy.",
+    "type": "invalid",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 2
+  },
+  "pdf_password_required": {
+    "message": "This PDF requires a password. Save an unlocked copy in your PDF application and upload that copy.",
+    "type": "invalid",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 2
+  },
+  "no_extractable_text": {
+    "message": "No readable text was found in this file. Upload a file containing selectable text.",
+    "type": "invalid",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 2
+  },
+  "resource_limit": {
+    "message": "The file exceeded processing limits. Reduce its size or complexity and try again.",
+    "type": "too_large",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 2
+  },
+  "worker_failure": {
+    "message": "Processing failed. Try again later, or contact support if the problem continues.",
+    "type": "unavailable",
+    "retryable": "after_backoff",
+    "retry_key": "same",
+    "cli_exit": 10
+  },
+  "invalid_search_input": {
+    "message": "Some search settings are invalid. Check your request and try again.",
+    "status": 400,
+    "type": "invalid",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 2
+  },
+  "search_compute_capacity": {
+    "message": "Due to heavy load, we're currently at compute capacity. Please try again later.",
+    "status": 503,
+    "type": "unavailable",
+    "retryable": "after_retry_after",
+    "retry_key": "same",
+    "cli_exit": 10
+  },
+  "search_unavailable": {
+    "message": "Search is temporarily unavailable. Try again later using the same request key.",
+    "status": 503,
+    "type": "unavailable",
+    "retryable": "after_backoff",
+    "retry_key": "same",
+    "cli_exit": 10
+  },
+  "passage_unavailable": {
+    "message": "The requested search content is no longer available.",
+    "status": 404,
+    "type": "not_found",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 5
+  },
+  "search_route_not_found": {
+    "message": "The requested resource could not be found.",
+    "status": 404,
+    "type": "not_found",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 5
+  },
+  "unsupported_search_effort": {
+    "message": "This search option is unavailable. Choose a supported option and try again.",
+    "status": 400,
+    "type": "invalid",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 2
+  },
+  "invalid_search_idempotency_key": {
+    "message": "Provide a request key containing 1–128 visible ASCII characters without spaces.",
+    "status": 400,
+    "type": "invalid",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 2
+  },
+  "search_deadline_exceeded": {
+    "message": "The search took longer than allowed. Retry with the same request key to check its status.",
+    "status": 504,
+    "type": "unavailable",
+    "retryable": "after_backoff",
+    "retry_key": "same",
+    "cli_exit": 10
+  },
+  "search_replay_unavailable": {
+    "message": "The saved result is currently unavailable. Retry with the same request key.",
+    "status": 409,
+    "type": "conflict",
+    "retryable": "after_backoff",
+    "retry_key": "same",
+    "cli_exit": 6
+  },
+  "search_replay_expired": {
+    "message": "The saved result for this request has expired. To run a new search, use a new request key. A new search may use credits.",
+    "status": 409,
+    "type": "conflict",
+    "retryable": "after_change",
+    "retry_key": "new",
+    "cli_exit": 6
+  },
+  "search_entitlement_required": {
+    "message": "Search is unavailable for this account. Check Billing or contact your organization administrator.",
+    "status": 402,
+    "type": "payment_required",
+    "retryable": "after_change",
+    "retry_key": "new",
+    "cli_exit": 8
+  },
+  "search_tariff_unavailable": {
+    "message": "Search is temporarily unavailable. Please try again later.",
+    "status": 503,
+    "type": "unavailable",
+    "retryable": "after_backoff",
+    "retry_key": "same",
+    "cli_exit": 10
+  },
+  "search_rate_limit_exceeded": {
+    "message": "Your organization is sending searches too quickly. Wait one second and try again.",
+    "status": 429,
+    "type": "rate_limit",
+    "retryable": "after_retry_after",
+    "retry_key": "same",
+    "cli_exit": 7
+  },
+  "client_upgrade_required": {
+    "message": "This client version is no longer supported. Upgrade the client and retry.",
+    "status": 426,
+    "type": "upgrade",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 11
+  },
+  "api_version_retired": {
+    "message": "This API version or feature has been retired. Use the replacement in the documentation.",
+    "status": 410,
+    "type": "upgrade",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 11
+  },
+  "agent_console_only": {
+    "message": "Agent answers are available in the Console during the preview. API keys can use search.",
+    "status": 403,
+    "type": "permission",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 4
+  },
+  "agent_answer_replayed": {
+    "message": "This answer was already written. Ask for a new answer to write another.",
+    "status": 409,
+    "type": "conflict",
+    "retryable": "after_change",
+    "retry_key": "new",
+    "cli_exit": 6
+  },
+  "agent_quota_exhausted": {
+    "message": "You've used today's agent answers. They reset at 00:00 UTC, and search results stay available.",
+    "status": 429,
+    "type": "rate_limit",
+    "retryable": "after_retry_after",
+    "retry_key": "same",
+    "cli_exit": 7
+  },
+  "agent_unavailable": {
+    "message": "Agent answers are temporarily unavailable. Your search results are still available.",
+    "status": 503,
+    "type": "unavailable",
+    "retryable": "after_backoff",
+    "retry_key": "same",
+    "cli_exit": 10
+  },
+  "search_budget_exceeded": {
+    "message": "A search spending limit for this request has been reached. Ask your organization administrator to increase the limit, or wait until it resets.",
+    "status": 402,
+    "type": "payment_required",
+    "retryable": "after_change",
+    "retry_key": "new",
+    "cli_exit": 8
+  },
+  "invalid_search_settlement": {
+    "message": "We couldn’t confirm the outcome of this search. Retry with the same request key. If this continues, contact support with the request ID.",
+    "status": 500,
+    "type": "unavailable",
+    "retryable": "after_backoff",
+    "retry_key": "same",
+    "cli_exit": 10
+  },
+  "invalid_billing_amount": {
+    "message": "Enter a valid billing amount and try again.",
+    "status": 400,
+    "type": "invalid",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 2
+  },
+  "billing_not_configured": {
+    "message": "Billing is temporarily unavailable. Please try again later.",
+    "status": 503,
+    "type": "unavailable",
+    "retryable": "after_backoff",
+    "retry_key": "same",
+    "cli_exit": 10
+  },
+  "billing_session_required": {
+    "message": "Sign in to your account to manage billing. API keys cannot perform this action.",
+    "status": 403,
+    "type": "permission",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 4
+  },
+  "billing_route_not_found": {
+    "message": "The requested billing action could not be found.",
+    "status": 404,
+    "type": "not_found",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 5
+  },
+  "invalid_billing_idempotency_key": {
+    "message": "Provide an Idempotency-Key header containing 1–128 visible ASCII characters without spaces.",
+    "status": 400,
+    "type": "invalid",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 2
+  },
+  "billing_reconciliation_required": {
+    "message": "We couldn’t confirm this billing update. Check its status in Billing before submitting another request. If this continues, contact support with the request ID.",
+    "status": 409,
+    "type": "conflict",
+    "retryable": "after_change",
+    "retry_key": "new",
+    "cli_exit": 6
+  },
+  "invalid_billing_scope": {
+    "message": "This billing request does not match the selected organization or workspace. Check your selection and try again.",
+    "status": 400,
+    "type": "invalid",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 2
+  },
+  "invalid_storage_selection": {
+    "message": "Choose a valid storage capacity and try again.",
+    "status": 400,
+    "type": "invalid",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 2
+  },
+  "billing_enrollment_unavailable": {
+    "message": "Billing setup cannot be completed right now. Check Billing for a pending setup request, or contact support.",
+    "status": 409,
+    "type": "conflict",
+    "retryable": "after_change",
+    "retry_key": "new",
+    "cli_exit": 6
+  },
+  "storage_price_mismatch": {
+    "message": "Storage purchases are temporarily unavailable. Please try again later.",
+    "status": 503,
+    "type": "unavailable",
+    "retryable": "after_backoff",
+    "retry_key": "same",
+    "cli_exit": 10
+  },
+  "billing_account_inactive": {
+    "message": "Billing changes are unavailable for this account. Contact support with the request ID.",
+    "status": 409,
+    "type": "conflict",
+    "retryable": "after_change",
+    "retry_key": "new",
+    "cli_exit": 6
+  },
+  "invalid_payment_period": {
+    "message": "Billing is temporarily unavailable. Contact support if this continues.",
+    "status": 503,
+    "type": "unavailable",
+    "retryable": "after_backoff",
+    "retry_key": "same",
+    "cli_exit": 10
+  },
+  "billing_reconciliation_conflict": {
+    "message": "We couldn’t confirm this billing update. Check its status in Billing before submitting another request. If this continues, contact support with the request ID.",
+    "status": 409,
+    "type": "conflict",
+    "retryable": "after_change",
+    "retry_key": "new",
+    "cli_exit": 6
+  },
+  "invalid_billing_path": {
+    "message": "Billing is temporarily unavailable. Contact support if this continues.",
+    "status": 500,
+    "type": "unavailable",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 10
+  },
+  "payment_provider_unavailable": {
+    "message": "We couldn’t complete this billing request right now. Check its status in Billing before submitting another request.",
+    "status": 503,
+    "type": "unavailable",
+    "retryable": "after_backoff",
+    "retry_key": "same",
+    "cli_exit": 10
+  },
+  "payment_mode_mismatch": {
+    "message": "Billing is temporarily unavailable. Contact support if this continues.",
+    "status": 503,
+    "type": "unavailable",
+    "retryable": "after_backoff",
+    "retry_key": "same",
+    "cli_exit": 10
+  },
+  "search_price_mismatch": {
+    "message": "Search is temporarily unavailable. Please try again later.",
+    "status": 503,
+    "type": "unavailable",
+    "retryable": "after_backoff",
+    "retry_key": "same",
+    "cli_exit": 10
+  },
+  "invalid_webhook_signature": {
+    "message": "invalid webhook signature.",
+    "status": 400,
+    "type": "invalid",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 2
+  },
+  "invalid_payment_event": {
+    "message": "invalid payment event.",
+    "status": 400,
+    "type": "invalid",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 2
+  },
+  "search_cancelled": {
+    "message": "The search was interrupted. Retry with the same request key to check its status.",
+    "status": 499,
+    "type": "unavailable",
+    "retryable": "after_backoff",
+    "retry_key": "same",
+    "cli_exit": 10
+  },
+  "search_request_in_progress": {
+    "message": "This search is still processing, or its final status has not been confirmed. Retry with the same request key. If this continues, contact support with the request ID.",
+    "status": 409,
+    "type": "conflict",
+    "retryable": "after_retry_after",
+    "retry_key": "same",
+    "cli_exit": 6
+  },
+  "search_previous_failure": {
+    "message": "This search attempt could not be completed. Contact support with the request ID if you need help checking its status.",
+    "status": 409,
+    "type": "conflict",
+    "retryable": "after_change",
+    "retry_key": "new",
+    "cli_exit": 6
+  },
+  "invalid_search_query": {
+    "message": "Enter a valid search query and try again.",
+    "status": 400,
+    "type": "invalid",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 2
+  },
+  "unsupported_language": {
+    "message": "FlashDrive supports questions in English. Rephrase your question in English.",
+    "status": 400,
+    "type": "invalid",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 2
+  },
+  "query_too_long": {
+    "message": "The question exceeds the 512-token limit.",
+    "status": 400,
+    "type": "invalid",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 2
+  },
+  "search_snapshot_expired": {
+    "message": "The search could not be completed. Retry with the same request key to check its status.",
+    "status": 409,
+    "type": "conflict",
+    "retryable": "after_backoff",
+    "retry_key": "same",
+    "cli_exit": 6
+  },
+  "invalid_credit_amount": {
+    "message": "Choose an amount from $10 to $500 in $5 increments.",
+    "status": 400,
+    "type": "invalid",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 2
+  },
+  "billing_legacy_account": {
+    "message": "This account’s billing setup needs attention before you can continue. Contact support.",
+    "status": 409,
+    "type": "conflict",
+    "retryable": "after_change",
+    "retry_key": "new",
+    "cli_exit": 6
+  },
+  "organization_subscription_required": {
+    "message": "This action is unavailable with the current billing setup. Check Billing or contact support with the request ID.",
+    "status": 402,
+    "type": "payment_required",
+    "retryable": "after_change",
+    "retry_key": "new",
+    "cli_exit": 8
+  },
+  "subscription_price_mismatch": {
+    "message": "Monthly auto-topup changes are temporarily unavailable. Please try again later.",
+    "status": 503,
+    "type": "unavailable",
+    "retryable": "after_backoff",
+    "retry_key": "same",
+    "cli_exit": 10
+  },
+  "fair_use_limit_reached": {
+    "message": "Your account has reached its fair-use activity limit. Contact support to review your limit or available credits.",
+    "status": 403,
+    "type": "permission",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 4
+  },
+  "insufficient_credits": {
+    "message": "You don’t have enough available credits for this request. Add credits and try again.",
+    "status": 402,
+    "type": "payment_required",
+    "retryable": "after_change",
+    "retry_key": "new",
+    "cli_exit": 8
+  },
+  "invalid_reporting_period": {
+    "message": "Provide valid UTC dates with an exclusive end date, spanning 1 to 90 days.",
+    "status": 400,
+    "type": "invalid",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 2
+  },
+  "workspace_limit_reached": {
+    "message": "This organization has reached its workspace limit.",
+    "status": 409,
+    "type": "quota",
+    "retryable": "after_change",
+    "retry_key": "new",
+    "cli_exit": 9
+  },
+  "workspace_storage_restricted": {
+    "message": "The funded storage period for this workspace has ended and storage access is paused. Check Billing to renew storage.",
+    "status": 402,
+    "type": "payment_required",
+    "retryable": "after_change",
+    "retry_key": "new",
+    "cli_exit": 8
+  },
+  "workspace_storage_grace": {
+    "message": "The funded storage period for this workspace has ended, so uploads and updates are paused. Check Billing to renew storage.",
+    "status": 402,
+    "type": "payment_required",
+    "retryable": "after_change",
+    "retry_key": "new",
+    "cli_exit": 8
+  },
+  "workspace_storage_payment_blocked": {
+    "message": "Storage payments are paused for this account. Contact support with the request ID.",
+    "status": 402,
+    "type": "payment_required",
+    "retryable": "after_change",
+    "retry_key": "new",
+    "cli_exit": 8
+  },
+  "workspace_storage_insufficient_credits": {
+    "message": "You don’t have enough available credits for this storage change. Add credits and try again.",
+    "status": 402,
+    "type": "payment_required",
+    "retryable": "after_change",
+    "retry_key": "new",
+    "cli_exit": 8
+  },
+  "invalid_workspace_storage_capacity": {
+    "message": "Choose a storage capacity allowed for this action and try again.",
+    "status": 400,
+    "type": "invalid",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 2
+  },
+  "workspace_storage_downgrade_blocked": {
+    "message": "Stored files and pending uploads exceed the selected capacity. Free up space or choose a larger capacity.",
+    "status": 409,
+    "type": "quota",
+    "retryable": "after_change",
+    "retry_key": "new",
+    "cli_exit": 9
+  },
+  "workspace_storage_quote_expired": {
+    "message": "This storage quote is no longer valid. Review a new quote before confirming the change.",
+    "status": 409,
+    "type": "conflict",
+    "retryable": "after_change",
+    "retry_key": "new",
+    "cli_exit": 6
+  },
+  "default_drive_in_use": {
+    "message": "Choose another default drive before deleting this drive.",
+    "status": 409,
+    "type": "conflict",
+    "retryable": "after_change",
+    "retry_key": "new",
+    "cli_exit": 6
+  },
+  "default_drive_unavailable": {
+    "message": "Choose an active drive in this workspace.",
+    "status": 409,
+    "type": "conflict",
+    "retryable": "after_change",
+    "retry_key": "new",
+    "cli_exit": 6
+  },
+  "search_reindex_required": {
+    "message": "Some documents need to be reprocessed before you can search this drive. Reprocess the drive and try again.",
+    "status": 409,
+    "type": "conflict",
+    "retryable": "after_change",
+    "retry_key": "new",
+    "cli_exit": 6
+  },
+  "invalid_upload_batch": {
+    "message": "Submit between 1 and 50 unique uploads per batch.",
+    "status": 400,
+    "type": "invalid",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 2
+  },
+  "invalid_auto_topup_amount": {
+    "message": "Choose a monthly auto-topup amount from $10 to $100,000 in $5 increments.",
+    "status": 400,
+    "type": "invalid",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 2
+  },
+  "cli_login_expired": {
+    "message": "Login has expired. Run flashdrive login again.",
+    "status": 400,
+    "type": "auth",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 3
+  },
+  "cli_login_unavailable": {
+    "message": "Browser login is not available on this server yet.",
+    "status": 503,
+    "type": "unavailable",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 10
+  },
+  "cli_login_invalid": {
+    "message": "Invalid login request.",
+    "status": 400,
+    "type": "invalid",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 2
+  },
+  "cli_session_invalid": {
+    "message": "Invalid session.",
+    "status": 400,
+    "type": "auth",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 3
+  },
+  "cli_signin_failed": {
+    "message": "Sign-in could not be completed. Run flashdrive login again.",
+    "status": 400,
+    "type": "auth",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 3
+  },
+  "protocol_method_not_allowed": {
+    "message": "Method not allowed.",
+    "status": 405,
+    "type": "invalid",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 2
+  },
+  "protocol_unauthorized": {
+    "message": "Unauthorized.",
+    "status": 401,
+    "type": "auth",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 3
+  },
+  "protocol_not_found": {
+    "message": "Not found.",
+    "status": 404,
+    "type": "not_found",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 5
+  },
+  "auth_email_unavailable": {
+    "message": "Authentication email is unavailable.",
+    "status": 503,
+    "type": "unavailable",
+    "retryable": "after_backoff",
+    "retry_key": "same",
+    "cli_exit": 10
+  },
+  "auth_terms_required": {
+    "message": "The request is missing confirmation of acceptance of the terms.",
+    "status": 400,
+    "type": "invalid",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 2
+  },
+  "auth_password_invalid": {
+    "message": "Use a password with at least 8 characters.",
+    "status": 400,
+    "type": "invalid",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 2
+  },
+  "auth_action_invalid": {
+    "message": "Unknown action",
+    "status": 400,
+    "type": "invalid",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 2
+  },
+  "auth_rate_limited": {
+    "message": "Too many requests. Please try again later.",
+    "status": 429,
+    "type": "rate_limit",
+    "retryable": "after_retry_after",
+    "retry_key": "same",
+    "cli_exit": 7
+  },
+  "auth_reauthentication_required": {
+    "message": "Sign in again before changing account security settings.",
+    "status": 400,
+    "type": "auth",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 3
+  },
+  "auth_link_expired": {
+    "message": "This link is expired or has already been used. Request a new email.",
+    "status": 400,
+    "type": "invalid",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 2
+  },
+  "auth_request_failed": {
+    "message": "The request could not be completed. Please try again.",
+    "status": 400,
+    "type": "unavailable",
+    "retryable": "after_backoff",
+    "retry_key": "same",
+    "cli_exit": 10
+  },
+  "auth_hook_unavailable": {
+    "message": "Email processing unavailable",
+    "status": 503,
+    "type": "unavailable",
+    "retryable": "after_backoff",
+    "retry_key": "same",
+    "cli_exit": 10
+  },
+  "response_budget_exceeded": {
+    "message": "Use a smaller limit or fetch an individual document.",
+    "status": 413,
+    "type": "invalid",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 2
+  },
+  "processing_failed": {
+    "message": "Processing failed. Contact support with the operation ID.",
+    "type": "unavailable",
+    "retryable": "after_backoff",
+    "retry_key": "same",
+    "cli_exit": 10
+  },
+  "protocol_request_too_large": {
+    "message": "Request too large",
+    "status": 413,
+    "type": "too_large",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 2
+  },
+  "auth_protocol_unauthorized": {
+    "message": "Unauthorized",
+    "type": "auth",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 3
+  },
+  "auth_protocol_method_not_allowed": {
+    "message": "Method not allowed",
+    "type": "invalid",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 2
+  },
+  "cli_signin_temporarily_unavailable": {
+    "message": "Sign-in is temporarily unavailable. Try again shortly.",
+    "status": 503,
+    "type": "unavailable",
+    "retryable": "after_backoff",
+    "retry_key": "same",
+    "cli_exit": 10
+  },
+  "cli_session_expired": {
+    "message": "Your session has expired. Run flashdrive login to sign in again.",
+    "status": 401,
+    "type": "auth",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 3
+  },
+  "client_required": {
+    "message": "Send the Flashdrive-Client header, as name/version (for example my-app/1.0.0).",
+    "status": 400,
+    "type": "invalid",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 2
+  },
+  "unknown_parameter": {
+    "message": "The request contains query parameters this endpoint does not support.",
+    "status": 400,
+    "type": "invalid",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 2
+  },
+  "mount_limit_reached": {
+    "message": "The simultaneous mount limit is reached. Unmount another folder and try again. Local changes are kept.",
+    "status": 409,
+    "type": "quota",
+    "retryable": "after_change",
+    "retry_key": "new",
+    "cli_exit": 9
+  },
+  "mount_lease_expired": {
+    "message": "This mount lease is no longer valid. Local changes are kept. Mount the folder again to reconnect.",
+    "status": 409,
+    "type": "conflict",
+    "retryable": "after_change",
+    "retry_key": "new",
+    "cli_exit": 6
+  },
+  "git_data_stays_local": {
+    "message": "Git data stays on the machine that has it. FlashDrive does not accept a .git file or folder, or files inside one.",
+    "status": 400,
+    "type": "invalid",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 2
+  },
+  "env_file_stays_local": {
+    "message": "A file named .env stays on the machine that has it. Set it up separately on each machine.",
+    "status": 400,
+    "type": "invalid",
+    "retryable": "never",
+    "retry_key": "new",
+    "cli_exit": 2
+  }
+}

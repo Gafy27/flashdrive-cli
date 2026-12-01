@@ -220,6 +220,8 @@ MESSAGES = {
     "import_sealed_follow": "The import is sealed; its documents become searchable over time. Follow it with: {}",
     "import_service_unavailable": "The service is temporarily unavailable. Run the same command with --resume to continue.",
     "import_duplicate_paths": "Two files would become the same document ({}). Import paths with the same name separately, or rename one.",
+    "upload_too_many_files": "One upload can contain at most 100,000 files. Split the files into separate uploads.",
+    "upload_result_unverified": "The server upload result could not be verified",
 }
 
 

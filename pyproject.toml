@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling>=1.26,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "flashdrive-cli"
+dynamic = ["version"]
+description = "Command-line client for Flashdrive"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+classifiers = [
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+]
+dependencies = [
+    "certifi>=2026.10.19",
+    "flashdrive==1.1.3",
+    "httpx>=0.27,<1",
+    "keyring>=25,<26",
+    "packaging>=24,<27",
+    "pathspec>=1.1.1,<2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "build>=1.2,<2",
+    "hatchling>=1.26,<2",
+    "mypy>=1.15,<2",
+    "pytest>=8,<10",
+    "ruff>=0.11,<1",
+    "twine>=6,<7",
+]
+
+[project.scripts]
+flashdrive = "flashdrive_cli.main:main"
+
+[tool.hatch.version]
+path = "_version.py"
+
+[tool.hatch.build.targets.wheel]
+# This folder is the package itself, so its files are shipped under the
+# flashdrive_cli name. Only the package's own files are included.
+include = ["/*.py", "/*.json", "/assets", "/bin"]
+sources = { "" = "flashdrive_cli" }
+
+[tool.hatch.build.targets.sdist]
+exclude = [".git/**", "**/__pycache__/**", "**/*.pyc"]

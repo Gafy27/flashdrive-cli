@@ -234,7 +234,7 @@ def check_drive_limits(api, plan, replacement=None, *, limits=None):
     Uploads below CHECK_FILES and CHECK_BYTES make no extra request."""
     files = plan["files"]
     if len(files) > 100_000:
-        raise usage("One upload can contain at most 100,000 files. Split the files into separate uploads.")
+        raise usage(local_message("upload_too_many_files"))
     total = sum(f["body"]["size_bytes"] for f in files)
     if len(files) < CHECK_FILES and total < CHECK_BYTES:
         return None
@@ -325,7 +325,7 @@ def poll(api, workspace, *, drive=None, upload=None, operation=None, deadline, e
                 try:
                     final = parse_finalization(value, expected, upload_id=upload)
                 except FinalizationInvalid:
-                    raise CLIError("invalid_response", "The server upload result could not be verified") from None
+                    raise CLIError("invalid_response", local_message("upload_result_unverified")) from None
                 if final.state in {"failed", "paused"}:
                     raise processing(value)
                 if final.stored:
@@ -1205,7 +1205,7 @@ class UploadRun:
             try:
                 final = parse_finalization(status, expected, upload_id=f["upload_id"])
             except FinalizationInvalid:
-                raise CLIError("invalid_response", "The server upload result could not be verified") from None
+                raise CLIError("invalid_response", local_message("upload_result_unverified")) from None
             f["state"] = final.state
             f["finalization"] = status["finalization"]
             if status.get("operation_id") is not None:
